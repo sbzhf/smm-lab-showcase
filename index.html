@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SMM Lab — локальный планировщик постов</title>
-  <meta name="description" content="Учебный проект: Obsidian + Python + MCP. Посты в Telegram, VK и MAX без ручной беготни.">
+  <meta name="description" content="Учебный проект: Obsidian + Python + MCP. Посты в Telegram, VK и Mastodon без ручной беготни.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -29,7 +29,7 @@
     <section class="hero wrap">
       <div class="hero-copy">
         <span class="eyebrow">Лаборатория по основам программирования</span>
-        <h1>Посты в Telegram, VK и MAX<br><span>без ручной беготни</span></h1>
+        <h1>Посты в Telegram, VK и Mastodon<br><span>без ручной беготни</span></h1>
         <p class="lead">
           Локальный аналог планировщика соцсетей: пишете в Obsidian, проверяете в веб-интерфейсе,
           отправляете по расписанию. Python, MCP и git — как учебный стенд.
@@ -42,7 +42,7 @@
           <span>🐍 Python 3.10</span>
           <span>🧪 demo-режим</span>
           <span>🤖 MCP</span>
-          <span>✅ 27 тестов</span>
+          <span>✅ 29 тестов</span>
         </div>
       </div>
       <div class="hero-card">
@@ -58,7 +58,7 @@
       <div class="problem-card">
         <span class="label">Проблема</span>
         <h2>Один пост — три соцсети</h2>
-        <p>Написать текст, потом открыть Telegram, VK и MAX, вспомнить, где картинка, что уже опубликовано, а что забыто.</p>
+        <p>Написать текст, потом открыть Telegram, VK и Mastodon, вспомнить, где картинка, что уже опубликовано, а что забыто.</p>
       </div>
       <div class="problem-card accent">
         <span class="label">Решение</span>
@@ -102,7 +102,7 @@
         <article class="card">
           <div class="icon">🧪</div>
           <h3>Тесты и git</h3>
-          <p>27 тестов на рендеринг, хранилище, адаптеры и публикацию. История коммитов как учебный дневник.</p>
+          <p>29 тестов на рендеринг, хранилище, адаптеры и публикацию. История коммитов как учебный дневник.</p>
         </article>
       </div>
     </section>
@@ -128,7 +128,7 @@
         <div class="flow-step">
           <span class="num">03</span>
           <h3>Адаптеры</h3>
-          <p>Telegram Bot API, VK wall.post, MAX Bot API. У каждого свои ошибки и лимиты.</p>
+          <p>Telegram Bot API, VK wall.post, Mastodon API, MAX Bot API (опционально). У каждого свои ошибки и лимиты.</p>
         </div>
         <div class="flow-arrow">→</div>
         <div class="flow-step">
@@ -143,13 +143,13 @@
 ├── posts/                 # контент в Markdown
 ├── outbox/                # demo-копии
 ├── src/smm/
-│   ├── adapters/          # Telegram, VK, MAX
+│   ├── adapters/          # Telegram, VK, Mastodon, MAX
 │   ├── publisher.py       # публикация и повторы
 │   ├── scheduler.py       # очередь
 │   ├── web.py             # Flask UI
 │   ├── mcp_server.py      # инструменты для AI
 │   └── render.py          # Markdown → HTML
-├── tests/                 # 27 тестов
+├── tests/                 # 29 тестов
 └── docs/                  # инструкции и сценарий показа</code></pre>
       </div>
     </section>
@@ -165,13 +165,13 @@
           <div class="post-top"><span class="badge scheduled">запланирован</span><span class="date">25.11.2026 10:00</span></div>
           <h3>Тестовый пост: расписание</h3>
           <p>🧪 Тестовый пост по расписанию. Он создан заранее и должен отправиться автоматически.</p>
-          <div class="tags"><span>Telegram</span><span>VK</span><span>MAX</span></div>
+          <div class="tags"><span>Telegram</span><span>VK</span><span>Mastodon</span></div>
         </article>
         <article class="post">
           <div class="post-top"><span class="badge demo">демо</span><span class="date">24.11.2026 18:45</span></div>
           <h3>Лаборатория: приветствие</h3>
           <p>🧪 Тестовый пост лаборатории по основам программирования. Если вы видите его в канале — публикация работает.</p>
-          <div class="tags"><span>Telegram</span><span>VK</span><span>MAX</span></div>
+          <div class="tags"><span>Telegram</span><span>VK</span><span>Mastodon</span></div>
         </article>
         <article class="post">
           <div class="post-top"><span class="badge draft">черновик</span><span class="date">—</span></div>
@@ -244,7 +244,8 @@ pytest -q</code></pre>
           <h2>Ограничения</h2>
         </div>
         <div class="honest-grid">
-          <p><strong>MAX.</strong> Официальный бот требует верифицированный бизнес-профиль. Без него — только demo.</p>
+          <p><strong>Mastodon.</strong> Регистрация по email, простой API. Аудитория нишевая, зато без бизнес-профиля.</p>
+          <p><strong>MAX (опционально).</strong> Официальный бот требует верифицированный бизнес-профиль. Без него — только demo.</p>
           <p><strong>Telegram из России.</strong> API может быть медленным или недоступным. Нужен VPN/прокси.</p>
           <p><strong>Картинки.</strong> В MVP только текст. Медиа — следующее упражнение.</p>
           <p><strong>Деплой.</strong> Сейчас это локальный сервер, не публичный SaaS.</p>
