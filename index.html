@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SMM Lab — локальный планировщик постов</title>
+  <meta name="description" content="Учебный проект: Obsidian + Python + MCP. Посты в Telegram, VK и MAX без ручной беготни.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top">
+        <span class="mark">S</span>
+        <span>SMM Lab</span>
+      </a>
+      <nav>
+        <a href="#features">Возможности</a>
+        <a href="#how">Как работает</a>
+        <a href="#demo">Демо</a>
+        <a href="#start">Запуск</a>
+      </nav>
+      <a class="chip" href="https://github.com/sbzhf" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <span class="eyebrow">Лаборатория по основам программирования</span>
+        <h1>Посты в Telegram, VK и MAX<br><span>без ручной беготни</span></h1>
+        <p class="lead">
+          Локальный аналог планировщика соцсетей: пишете в Obsidian, проверяете в веб-интерфейсе,
+          отправляете по расписанию. Python, MCP и git — как учебный стенд.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="#demo">Посмотреть демо</a>
+          <a class="btn" href="#start">Как запустить</a>
+        </div>
+        <div class="meta">
+          <span>🐍 Python 3.10</span>
+          <span>🧪 demo-режим</span>
+          <span>🤖 MCP</span>
+          <span>✅ 27 тестов</span>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="window-bar">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          <span class="window-title">smm web · 127.0.0.1:8765</span>
+        </div>
+        <img src="ui.png" alt="Интерфейс SMM Lab: список постов и статусы">
+      </div>
+    </section>
+
+    <section class="wrap problem">
+      <div class="problem-card">
+        <span class="label">Проблема</span>
+        <h2>Один пост — три соцсети</h2>
+        <p>Написать текст, потом открыть Telegram, VK и MAX, вспомнить, где картинка, что уже опубликовано, а что забыто.</p>
+      </div>
+      <div class="problem-card accent">
+        <span class="label">Решение</span>
+        <h2>Один Markdown-файл</h2>
+        <p>Obsidian хранит пост, планировщик отправляет, интерфейс показывает статус каждого канала. Всё локально и под git.</p>
+      </div>
+    </section>
+
+    <section id="features" class="wrap section">
+      <div class="section-head">
+        <span class="eyebrow">Возможности</span>
+        <h2>Не «ещё один SMM-сервис», а понятная лаборатория</h2>
+        <p>Достаточно просто, чтобы разобраться, и достаточно функционально, чтобы пользоваться каждый день.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="icon">📝</div>
+          <h3>Obsidian как редактор</h3>
+          <p>Пост — обычный Markdown с frontmatter. Никакой базы данных, всё можно прочитать и поправить руками.</p>
+        </article>
+        <article class="card">
+          <div class="icon">⏰</div>
+          <h3>Планировщик</h3>
+          <p>Фоновый процесс проверяет очередь и публикует в назначенное время. Есть lock от двойного запуска.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🖥️</div>
+          <h3>Локальный UI</h3>
+          <p>Flask-пульт: список, редактор, расписание, статусы доставки и demo-outbox. Работает без интернета.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🤖</div>
+          <h3>MCP для AI</h3>
+          <p>Агент в OpenCode умеет создать пост, запланировать и проверить каналы. Live — только после подтверждения.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🛡️</div>
+          <h3>Безопасный demo</h3>
+          <p>По умолчанию посты не уходят людям, а складываются в outbox. Реальная отправка включается отдельно.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🧪</div>
+          <h3>Тесты и git</h3>
+          <p>27 тестов на рендеринг, хранилище, адаптеры и публикацию. История коммитов как учебный дневник.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="how" class="wrap section">
+      <div class="section-head">
+        <span class="eyebrow">Архитектура</span>
+        <h2>Как это работает</h2>
+      </div>
+      <div class="flow">
+        <div class="flow-step">
+          <span class="num">01</span>
+          <h3>Obsidian</h3>
+          <p>Markdown-файлы в <code>posts/</code>: заголовок, каналы, дата, статус.</p>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <span class="num">02</span>
+          <h3>Python</h3>
+          <p>Читает frontmatter, проверяет лимиты, превращает Markdown в HTML/plain.</p>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <span class="num">03</span>
+          <h3>Адаптеры</h3>
+          <p>Telegram Bot API, VK wall.post, MAX Bot API. У каждого свои ошибки и лимиты.</p>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <span class="num">04</span>
+          <h3>Отчёт</h3>
+          <p>Статус каждого канала сохраняется в посте. Demo — в outbox, live — в соцсети.</p>
+        </div>
+      </div>
+      <div class="code-card">
+        <div class="code-title">Структура проекта</div>
+        <pre><code>SMM/
+├── posts/                 # контент в Markdown
+├── outbox/                # demo-копии
+├── src/smm/
+│   ├── adapters/          # Telegram, VK, MAX
+│   ├── publisher.py       # публикация и повторы
+│   ├── scheduler.py       # очередь
+│   ├── web.py             # Flask UI
+│   ├── mcp_server.py      # инструменты для AI
+│   └── render.py          # Markdown → HTML
+├── tests/                 # 27 тестов
+└── docs/                  # инструкции и сценарий показа</code></pre>
+      </div>
+    </section>
+
+    <section id="demo" class="wrap section">
+      <div class="section-head">
+        <span class="eyebrow">Демо</span>
+        <h2>Так выглядит работа</h2>
+        <p>Посты из учебного набора. В реальном интерфейсе их можно редактировать и публиковать.</p>
+      </div>
+      <div class="posts">
+        <article class="post">
+          <div class="post-top"><span class="badge scheduled">запланирован</span><span class="date">25.11.2026 10:00</span></div>
+          <h3>Тестовый пост: расписание</h3>
+          <p>🧪 Тестовый пост по расписанию. Он создан заранее и должен отправиться автоматически.</p>
+          <div class="tags"><span>Telegram</span><span>VK</span><span>MAX</span></div>
+        </article>
+        <article class="post">
+          <div class="post-top"><span class="badge demo">демо</span><span class="date">24.11.2026 18:45</span></div>
+          <h3>Лаборатория: приветствие</h3>
+          <p>🧪 Тестовый пост лаборатории по основам программирования. Если вы видите его в канале — публикация работает.</p>
+          <div class="tags"><span>Telegram</span><span>VK</span><span>MAX</span></div>
+        </article>
+        <article class="post">
+          <div class="post-top"><span class="badge draft">черновик</span><span class="date">—</span></div>
+          <h3>О чём этот канал: лаборатория</h3>
+          <p>Предупреждение для подписчиков: здесь будут тестовые посты, эксперименты и заметки про Python.</p>
+          <div class="tags"><span>Telegram</span><span>VK</span></div>
+        </article>
+      </div>
+      <div class="callout">
+        <strong>Demo-режим.</strong> Кнопка «Demo-публикация» ничего не отправляет в соцсети.
+        Она создаёт копию в <code>outbox/</code>, чтобы проверить текст и форматирование.
+      </div>
+    </section>
+
+    <section class="wrap section">
+      <div class="two-col">
+        <div>
+          <span class="eyebrow">Стек</span>
+          <h2>Чему учит проект</h2>
+          <div class="stack-list">
+            <div><strong>Python</strong><span>модули, dataclasses, CLI, HTTP, тесты</span></div>
+            <div><strong>Markdown + YAML</strong><span>контент как данные, frontmatter</span></div>
+            <div><strong>Flask</strong><span>роуты, шаблоны, формы, локальный сервер</span></div>
+            <div><strong>API</strong><span>токены, лимиты, ошибки, идемпотентность</span></div>
+            <div><strong>MCP</strong><span>инструменты для AI-агента</span></div>
+            <div><strong>Git</strong><span>маленькие коммиты и откат</span></div>
+          </div>
+        </div>
+        <div class="safety">
+          <span class="eyebrow">Безопасность</span>
+          <h2>Чтобы не выстрелить в канал</h2>
+          <ul>
+            <li><code>SMM_DRY_RUN=1</code> по умолчанию.</li>
+            <li><code>SMM_ALLOW_LIVE=0</code> блокирует live-кнопки.</li>
+            <li>Токены только в <code>.env</code>, он в <code>.gitignore</code>.</li>
+            <li>Первый реальный пост — предупреждение для подписчиков.</li>
+            <li>Тестовые посты помечены 🧪.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="start" class="wrap section">
+      <div class="section-head">
+        <span class="eyebrow">Запуск</span>
+        <h2>Пять команд</h2>
+      </div>
+      <div class="start-grid">
+        <div class="code-card">
+          <div class="code-title">Терминал</div>
+          <pre><code>cd "Obsidian Vault/SMM"
+source .venv/bin/activate
+smm demo
+smm web
+pytest -q</code></pre>
+        </div>
+        <div class="start-notes">
+          <p><strong>1.</strong> Откройте <code>http://127.0.0.1:8765</code>.</p>
+          <p><strong>2.</strong> Нажмите «Demo-публикация».</p>
+          <p><strong>3.</strong> Посмотрите копию в <code>outbox/</code>.</p>
+          <p><strong>4.</strong> Для live заполните <code>.env</code> и включите <code>SMM_ALLOW_LIVE=1</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section">
+      <div class="honest">
+        <div>
+          <span class="eyebrow">Честно</span>
+          <h2>Ограничения</h2>
+        </div>
+        <div class="honest-grid">
+          <p><strong>MAX.</strong> Официальный бот требует верифицированный бизнес-профиль. Без него — только demo.</p>
+          <p><strong>Telegram из России.</strong> API может быть медленным или недоступным. Нужен VPN/прокси.</p>
+          <p><strong>Картинки.</strong> В MVP только текст. Медиа — следующее упражнение.</p>
+          <p><strong>Деплой.</strong> Сейчас это локальный сервер, не публичный SaaS.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <div>
+      <strong>SMM Lab</strong> · учебный проект · Python + Obsidian + MCP
+    </div>
+    <div>
+      <a href="https://github.com/sbzhf" target="_blank" rel="noopener">GitHub</a>
+      <span>·</span>
+      <a href="http://127.0.0.1:8765">Локальный UI</a>
+    </div>
+  </footer>
+</body>
+</html>
