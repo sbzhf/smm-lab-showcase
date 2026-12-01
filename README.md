@@ -32,6 +32,12 @@ xdg-open site/index.html
 https://sbzhf.github.io/smm-lab-showcase/
 ```
 
+Репозиторий витрины:
+
+```text
+https://github.com/sbzhf/smm-lab-showcase
+```
+
 Если Pages не включился автоматически: **Settings → Pages → Deploy from a branch → main / (root)**.
 
 Вариант 2 — просто показать локально с ноутбука. Для лаборатории этого достаточно.
